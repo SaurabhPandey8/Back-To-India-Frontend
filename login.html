@@ -8,18 +8,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="login-container">
+
+<div class="login-container">
   <div class="login-box">
     <h1 class="brand">Back To India</h1>
     <h2>Welcome Back</h2>
     <p class="subtitle">Sign in to access your dashboard</p>
 
-    <!-- Success message placeholder -->
+    <!-- Success Message -->
     <p id="success-message" style="color: green; font-size: 14px; margin-bottom: 10px; display:none;">
       Success message goes here
     </p>
 
-    <form method="POST" action="./home">
+    <!-- FORM START -->
+    <form id="loginForm" method="POST">
       <div class="form-group">
         <label for="login">Email or Username</label>
         <input type="text" id="login" name="login" placeholder="Enter your email or username" required>
@@ -35,18 +37,20 @@
         <a href="#">Forgot password?</a>
       </div>
 
-      <!-- Error message placeholder -->
+      <!-- Error Message -->
       <p id="error-message" style="color: red; margin-bottom: 10px; display:none;">
         Error message goes here
       </p>
 
-      <button type="submit" class="btn"><a style="color: white; text-decoration: none;" href="./home.html">Login</a></button>
+      <!-- Correct Button -->
+      <button type="submit" class="btn">Login</button>
 
       <p class="signup-text">
         Don’t have an account?
         <a href="./signup.html">Sign up</a>
       </p>
     </form>
+    <!-- FORM END -->
   </div>
 
   <div class="info-box">
@@ -63,8 +67,7 @@
       <div>
         <h3>Need Help?</h3>
         <p>
-          Visit our <a href="#">Help Center</a> or contact
-          <a href="#">Support</a>.
+          Visit our <a href="#">Help Center</a> or contact <a href="#">Support</a>.
         </p>
       </div>
       <div>
@@ -77,22 +80,27 @@
   </div>
 </div>
 
-  <footer>
-    <p>© 2025 Back To India. All rights reserved.</p>
-  </footer>
+<footer>
+  <p>© 2025 Back To India. All rights reserved.</p>
+</footer>
 
+<!-- LOGIN REDIRECTION SCRIPT -->
 <script>
   const loginForm = document.getElementById("loginForm");
-loginForm.addEventListener("submit", function(e) {
-  e.preventDefault();
 
-  // Here you can check credentials if needed
-  localStorage.setItem("isLoggedIn", "true"); // <-- mark user as logged in
-  window.location.href = "./home.html"; // redirect to home page
-});
-  </script> 
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-  <script>
+    // Save login status
+    localStorage.setItem("isLoggedIn", "true");
+
+    // Redirect to home page
+    window.location.href = "./home.html";
+  });
+</script>
+
+<!-- SUCCESS MESSAGE FROM URL -->
+<script>
   const urlParams = new URLSearchParams(window.location.search);
   const message = urlParams.get('message');
 
@@ -109,7 +117,7 @@ loginForm.addEventListener("submit", function(e) {
 
     setTimeout(() => {
       msgElement.remove();
-    }, 3000); // disappear after 3 seconds
+    }, 3000);
   }
 </script>
 

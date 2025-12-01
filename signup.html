@@ -14,7 +14,8 @@
       <h2>Create Account</h2>
       <p class="subtitle">Sign up to access your dashboard</p>
 
-      <form method="POST" action="./home.html">
+      <!-- FORM START -->
+      <form id="signupForm" method="POST">
         <div class="form-group">
           <label for="fullname">Full Name</label>
           <input type="text" id="fullname" name="username" placeholder="Enter your full name" required>
@@ -37,8 +38,12 @@
         </div>
 
         <button type="submit" class="btn">Sign Up</button>
-        <p class="login-text">Already have an account? <a href="./login.html">Login</a></p>
+
+        <p class="login-text">
+          Already have an account? <a href="./login.html">Login</a>
+        </p>
       </form>
+      <!-- FORM END -->
     </div>
 
     <div class="info-box">
@@ -56,6 +61,7 @@
           <h3>Need Help?</h3>
           <p>Visit our <a href="#">Help Center</a> or contact <a href="#">Support</a>.</p>
         </div>
+
         <div>
           <h3>About Us</h3>
           <p>Back To India helps families and professionals transition smoothly while returning home.</p>
@@ -68,30 +74,53 @@
     <p>© 2025 Back To India. All rights reserved.</p>
   </footer>
 
+  <!-- PASSWORD MATCH CHECK -->
   <script>
-     const password = document.getElementById('password');
-  const confirmPassword = document.getElementById('confirm-password');
-  const passwordMessage = document.getElementById('password-message');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm-password');
+    const passwordMessage = document.getElementById('password-message');
 
-  function checkPasswordMatch() {
-    if (confirmPassword.value === "") {
-      passwordMessage.textContent = "";
-      return false;
+    function checkPasswordMatch() {
+      if (confirmPassword.value === "") {
+        passwordMessage.textContent = "";
+        return false;
+      }
+      if (password.value === confirmPassword.value) {
+        passwordMessage.textContent = "Passwords match ✅";
+        passwordMessage.style.color = "green";
+        return true;
+      } else {
+        passwordMessage.textContent = "Passwords do not match ❌";
+        passwordMessage.style.color = "red";
+        return false;
+      }
     }
-    if (password.value === confirmPassword.value) {
-      passwordMessage.textContent = "Passwords match ✅";
-      passwordMessage.style.color = "green";
-      return true;
-    } else {
-      passwordMessage.textContent = "Passwords do not match ❌";
-      passwordMessage.style.color = "red";
-      return false;
-    }
-  }
 
-  password.addEventListener('input', checkPasswordMatch);
-  confirmPassword.addEventListener('input', checkPasswordMatch);
-  
+    password.addEventListener('input', checkPasswordMatch);
+    confirmPassword.addEventListener('input', checkPasswordMatch);
   </script>
+
+  <!-- SIGNUP REDIRECTION SCRIPT -->
+  <script>
+    const signupForm = document.getElementById("signupForm");
+
+    signupForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Check passwords
+      if (password.value !== confirmPassword.value) {
+        passwordMessage.textContent = "Passwords do not match ❌";
+        passwordMessage.style.color = "red";
+        return;
+      }
+
+      // Save dummy user info (optional)
+      localStorage.setItem("isRegistered", "true");
+
+      // Redirect to login page with success message
+      window.location.href = "./login.html?message=Account%20created%20successfully!";
+    });
+  </script>
+
 </body>
 </html>
