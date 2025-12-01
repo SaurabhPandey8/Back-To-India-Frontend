@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - Back To India</title>
+ 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="./css/contactstyle.css" />
+</head>
+<body>
+  
+ <style>
+    /* ===== Simple Navbar (No Background) ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;  /* no background */
+      padding: 12px 20px;
+      color: #fff;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+    }
+
+    .navbar-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #cae3ab;
+    }
+
+    .navbar-logo:hover {
+      color: #facc15;
+      text-decoration: none;
+    }
+
+    /* ===== Navbar Links ===== */
+    .navbar-links {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: #f9fafb;
+      text-decoration: none;
+      padding: 6px 0px;
+      border-radius: 6px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .navbar-links a:hover {
+      color: #facc15;
+    }
+
+    /* ===== Dropdown ===== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #111827;
+      min-width: 180px;
+      border-radius: 6px;
+      padding: 8px 0;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      color: #f9fafb;
+    }
+
+    .dropdown-content a:hover {
+      background: #1f2937;
+      color: #facc15;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown.show .dropdown-content {
+      display: block;
+    }
+
+    /* ===== Hamburger (Mobile) ===== */
+    .navbar-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #facc15;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .navbar-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #111827;
+        flex-direction: column;
+        width: 220px;
+        display: none;
+        border-radius: 8px 0 0 8px;
+        padding: 15px;
+      }
+
+      .navbar-links.show {
+        display: flex;
+      }
+
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+        border-radius: 4px;
+        background: #111827;
+      }
+
+      .dropdown-content a {
+        padding: 8px 12px;
+      }
+
+      .navbar-toggle {
+        display: block;
+      }
+    }
+  </style>
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <a href="./home.html" style="text-decoration: none !important;">Back To India</a>
+    </div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <div class="navbar-links" id="navbarLinks">
+      <a href="./home.html">Home</a>
+
+      <div class="dropdown">
+        <a href="./category.html">Categories</a>
+        <div class="dropdown-content">
+          <!-- Static example categories -->
+          <a href="./jobs.html">Jobs</a>
+          <a href="./schools.html">Schools</a>
+          <a href="./housing.html">Housing</a>
+          <a href="./education.html">Higher Education</a>
+          <a href="./health.html">Health Care</a>
+    <a href="./map.html">Our Map</a>
+    <a href="./hills.html">Hills</a>
+    <a href="./tax.html">Tax</a>
+        </div>
+      </div>
+
+      <a href="./questions.html">Questions</a>
+      <a href="./community.html">Community</a>
+      <a href="#">Contact</a>
+
+      <div class="dropdown">
+        <a href="#" id="settingsLink">
+          <i class="fa-solid fa-gear"></i> Settings
+        </a>
+        <div class="dropdown-content" style="left: -53px; max-width: 150px !important;">
+          <a href="./profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+          <a href="./logout.html"><i class="fa-solid fa-right-to-bracket"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Toggle Navbar (Mobile)
+    const hamburger = document.getElementById("hamburger");
+    const navbarLinks = document.getElementById("navbarLinks");
+
+    hamburger.addEventListener("click", () => {
+      navbarLinks.classList.toggle("show");
+    });
+
+    // Settings Dropdown (Click)
+    const settingsLink = document.getElementById("settingsLink");
+    settingsLink.addEventListener("click", function(e) {
+      e.preventDefault();
+      document.querySelectorAll(".dropdown").forEach(dd => {
+        if (dd !== this.parentElement) dd.classList.remove("show");
+      });
+      this.parentElement.classList.toggle("show");
+    });
+
+    // Close dropdowns if clicked outside
+    window.addEventListener("click", function(e) {
+      if (!settingsLink.parentElement.contains(e.target) && !hamburger.contains(e.target)) {
+        settingsLink.parentElement.classList.remove("show");
+        navbarLinks.classList.remove("show");
+      }
+    });
+  </script>
+
+  <div class="head">
+    <h2 class="heading">Get &nbsp;in&nbsp;Touch</h2>
+  </div>
+
+  <header class="header-section">
+    <p>We’d love to hear from you! Whether you have questions or just want to say hello, our team is here to help.</p>
+  </header>
+
+  <section class="contact-section">
+    <h2>Contact Us</h2>
+    <p class="contact-subtitle">Fill out the form or use our contact details to reach us.</p>
+
+    <div class="contact-content">
+      <form action="#" method="post" class="contact-form">
+        <input type="text" name="name" placeholder="Your Full Name" required />
+        <input type="email" name="email" placeholder="Your Email Address" required />
+        <textarea name="message" rows="6" placeholder="Write your message here..." required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <h3>Our Contact Details</h3>
+        <p><strong>Email:</strong> support@backtoindia.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Address:</strong> 123 India Street, New Delhi, India</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="map-container mt-4">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.83920858838!2d77.06889953140523!3d28.527280657540095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2a4d259d0ff%3A0xd1ec3a17469b5a9e!2sNew%20Delhi%2C%20Delhi%2C%20India!5e0!3m2!1sen!2sus!4v1690786429691!5m2!1sen!2sus"
+      width="100%" height="400" style="border:0; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.1);" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade" title="Back To India Location Map"></iframe>
+  </div>
+
+  
+   <!-- Footer -->
+<footer class="footer" style="border-radius: 0 !important; margin-top: 0px; background-color:#1f5681; color:#fff; padding:40px 0;">
+  <div class="container footer-head" style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+
+    <!-- Social Media -->
+    <div class="social-media">
+      <h4>Subscribe</h4>
+      <div>
+        <a href="#" class="social-link instagram" target="_blank">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link facebook" target="_blank">
+          <i class="fa-brands fa-facebook"></i> Facebook
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link youtube" target="_blank">
+          <i class="fa-brands fa-youtube"></i> YouTube
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link twitter" target="_blank">
+          <i class="fa-brands fa-twitter"></i> Twitter
+        </a>
+      </div>
+    </div>
+
+    <!-- Support Links -->
+    <div class="support">
+      <h4>Support</h4>
+      <a href="./helpcenter.html" style="display:block; color:#fff; text-decoration:none; margin-bottom:5px;">Help Center</a>
+      <a href="./termservice.html" style="display:block; color:#fff; text-decoration:none; margin-bottom:5px;">Terms of Service</a>
+      <a href="./privacypolicy.html" style="display:block; color:#fff; text-decoration:none;">Privacy Policy</a>
+    </div>
+
+    <!-- Visit Info -->
+    <div class="visit">
+      <h4>Visit Us</h4>
+      <p class="visit-text">
+        Back To India HQ<br>
+        New Delhi, India<br>
+        <span>Mon - Fri: 10am - 6pm</span>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="line" style="height:1px;"></div>
+
+  <footer class="text-center py-3 text-white">
+    <p style="text-align: center;">© 2025 Back To India. All rights reserved.</p>
+  </footer>
+</footer>
+
+<!-- Feedback Button (Bottom Right) -->
+<button id="feedbackBtn" class="feedback-btn" style="position:fixed; bottom:20px; right:20px; background:#607d8b; color:#fff; border:none; padding:12px 16px; border-radius:50px; cursor:pointer; font-size:16px; box-shadow:0 4px 12px rgba(0,0,0,0.3); z-index:999;">
+  <i class="fa-solid fa-comment"></i> Feedback
+</button>
+
+<!-- Feedback Modal -->
+<div id="feedbackModal" class="feedback-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
+  <div class="feedback-modal-content" style="background:#fff; padding:30px; border-radius:14px; width:90%; max-width:500px; position:relative;">
+    <span class="close-feedback" style="position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer;">&times;</span>
+    <h4 style="margin-bottom:15px;">Submit Feedback</h4>
+    <form id="feedbackForm" style="display:flex; flex-direction:column; gap:10px;">
+      <input type="text" id="feedbackName" placeholder="Your Name" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+      <input type="email" id="feedbackEmail" placeholder="Your Email" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+      <textarea id="feedbackMessage" rows="4" placeholder="Your Feedback..." required style="padding:10px; border-radius:6px; border:1px solid #ccc;"></textarea>
+      <div class="feedback-rating" id="feedbackRating" style="display:flex; gap:5px; font-size:20px; cursor:pointer;">
+        <span data-value="1">&#9733;</span>
+        <span data-value="2">&#9733;</span>
+        <span data-value="3">&#9733;</span>
+        <span data-value="4">&#9733;</span>
+        <span data-value="5">&#9733;</span>
+      </div>
+      <button type="submit" style="padding:10px; border:none; border-radius:6px; background:#607d8b; color:#fff; cursor:pointer;">Send Feedback</button>
+    </form>
+  </div>
+</div>
+
+<!-- Feedback Script -->
+<script>
+  const feedbackBtn = document.getElementById("feedbackBtn");
+  const feedbackModal = document.getElementById("feedbackModal");
+  const closeFeedback = document.querySelector(".close-feedback");
+
+  feedbackBtn.addEventListener("click", () => {
+    feedbackModal.style.display = "flex";
+  });
+
+  closeFeedback.addEventListener("click", () => {
+    feedbackModal.style.display = "none";
+  });
+
+  window.addEventListener("click", (e) => {
+    if (e.target === feedbackModal) {
+      feedbackModal.style.display = "none";
+    }
+  });
+
+  // Feedback rating stars
+  const stars = document.querySelectorAll("#feedbackRating span");
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      selectedRating = star.getAttribute("data-value");
+      stars.forEach(s => s.style.color = s.getAttribute("data-value") <= selectedRating ? "#facc15" : "#ccc");
+    });
+  });
+
+  // Feedback form submit
+  const feedbackForm = document.getElementById("feedbackForm");
+  feedbackForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert(`Thank you, ${document.getElementById("feedbackName").value}! Your feedback has been submitted.`);
+    feedbackForm.reset();
+    stars.forEach(s => s.style.color = "#ccc");
+    feedbackModal.style.display = "none";
+  });
+</script>
+
+  <script>
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formMessage.innerHTML = "";
+      if (!document.getElementById("name")?.value || !document.getElementById("email")?.value) {
+  e.preventDefault();
+  alert("⚠️ Please login to send a message.");
+  window.location.href = "/login";
+  return;
+}
+      const formData = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        mobile: document.getElementById("mobile").value.trim(),
+        message: document.getElementById("message").value.trim()
+      };
+
+      if (!formData.name || !formData.email || !formData.message) {
+        formMessage.innerHTML = '<div class="alert alert-warning">Please fill in all required fields.</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch("/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          formMessage.innerHTML = `<div class="alert alert-success">✅ ${data.message}</div>`;
+          contactForm.reset();
+        } else {
+          formMessage.innerHTML = `<div class="alert alert-danger">❌ ${data.error || "Something went wrong"}</div>`;
+        }
+      } catch (err) {
+        console.error("Request Failed:", err);
+        formMessage.innerHTML = '<div class="alert alert-danger">❌ Server error. Please try again later.</div>';
+      }
+    });
+  </script>
+</body>
+</html>

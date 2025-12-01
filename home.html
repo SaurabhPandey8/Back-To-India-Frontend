@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Back To India</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+
+<body>
+<style>
+    /* ===== Simple Navbar (No Background) ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;  /* no background */
+      padding: 12px 20px;
+      color: #fff;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+    }
+
+    .navbar-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #cae3ab;
+    }
+
+    .navbar-logo:hover {
+      color: #facc15;
+      text-decoration: none;
+    }
+
+    /* ===== Navbar Links ===== */
+    .navbar-links {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: #f9fafb;
+      text-decoration: none;
+      padding: 6px 0px;
+      border-radius: 6px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .navbar-links a:hover {
+      color: #facc15;
+    }
+
+    /* ===== Dropdown ===== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #111827;
+      min-width: 180px;
+      border-radius: 6px;
+      padding: 8px 0;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      color: #f9fafb;
+    }
+
+    .dropdown-content a:hover {
+      background: #1f2937;
+      color: #facc15;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown.show .dropdown-content {
+      display: block;
+    }
+
+    /* ===== Hamburger (Mobile) ===== */
+    .navbar-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #facc15;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .navbar-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #111827;
+        flex-direction: column;
+        width: 220px;
+        display: none;
+        border-radius: 8px 0 0 8px;
+        padding: 15px;
+      }
+
+      .navbar-links.show {
+        display: flex;
+      }
+
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+        border-radius: 4px;
+        background: #111827;
+      }
+
+      .dropdown-content a {
+        padding: 8px 12px;
+      }
+
+      .navbar-toggle {
+        display: block;
+      }
+    }
+  </style>
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <a href="#" style="text-decoration: none !important;">Back To India</a>
+    </div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <div class="navbar-links" id="navbarLinks">
+      <a href="#">Home</a>
+
+      <div class="dropdown">
+        <a href="./category.html">Categories</a>
+        <div class="dropdown-content">
+          <!-- Static example categories -->
+          <a href="./jobs.html">Jobs</a>
+          <a href="./schools.html">Schools</a>
+          <a href="./housing.html">Housing</a>
+          <a href="./education.html">Higher Education</a>
+          <a href="./health.html">Health Care</a>
+    <a href="./map.html">Our Map</a>
+    <a href="./hills.html">Hills</a>
+    <a href="./tax.html">Tax</a>
+        </div>
+      </div>
+
+      <a href="./questions.html">Questions</a>
+      <a href="./community.html">Community</a>
+      <a href="./contact.html">Contact</a>
+
+      <div class="dropdown">
+        <a href="#" id="settingsLink">
+          <i class="fa-solid fa-gear"></i> Settings
+        </a>
+        <div class="dropdown-content" style="left: -53px; max-width: 150px !important;">
+          <a href="./profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+          <a href="./logout.html"><i class="fa-solid fa-right-to-bracket"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Toggle Navbar (Mobile)
+    const hamburger = document.getElementById("hamburger");
+    const navbarLinks = document.getElementById("navbarLinks");
+
+    hamburger.addEventListener("click", () => {
+      navbarLinks.classList.toggle("show");
+    });
+
+    // Settings Dropdown (Click)
+    const settingsLink = document.getElementById("settingsLink");
+    settingsLink.addEventListener("click", function(e) {
+      e.preventDefault();
+      document.querySelectorAll(".dropdown").forEach(dd => {
+        if (dd !== this.parentElement) dd.classList.remove("show");
+      });
+      this.parentElement.classList.toggle("show");
+    });
+
+    // Close dropdowns if clicked outside
+    window.addEventListener("click", function(e) {
+      if (!settingsLink.parentElement.contains(e.target) && !hamburger.contains(e.target)) {
+        settingsLink.parentElement.classList.remove("show");
+        navbarLinks.classList.remove("show");
+      }
+    });
+  </script>
+<div class="main">
+  <header class="header">
+
+    <!-- Slideshow -->
+    <div class="slideshow">
+      <div class="slide" style="background-image: url('./images/Taj_Mahal_(Edited).jpeg');"></div>
+      <div class="slide" style="background-image: url('./images/1762958141591.jpg');"></div>
+      <div class="slide" style="background-image: url('./images/1762921240275.jpg');"></div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Header Content -->
+    <div class="header-content">
+      <h1 class="main-topic">
+        BACK TO<br>
+        <span class="typed-text" id="typedText"></span><span class="cursor">|</span>
+      </h1>
+      <p class="header-paragraph">Reconnect, Rebuild, Rediscover</p>
+      <a href="./explore.html"><button class="button" style="background-color: #607d8b; color: #fff;">Explore Now</button></a>
+    </div>
+
+  </header>
+</div>
+
+<style>
+/* HEADER & SLIDESHOW */
+.header {
+  position: relative;
+  height: 90vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.slideshow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: fade 18s infinite;
+}
+
+/* Each slide delay */
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 6s; }
+.slide:nth-child(3) { animation-delay: 12s; }
+
+@keyframes fade {
+  0%, 33%, 100% { opacity: 0; }
+  5%, 28% { opacity: 1; }
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+/* Header Content */
+.header-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  max-width: 800px;
+  padding: 0 20px;
+  animation: fadeIn 1.5s ease-out;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+}
+
+.main-topic { font-size: 3rem; font-weight: 700; line-height: 1.2; color: #ffcc00; }
+.header-paragraph { font-size: 1.2rem; margin: 1rem 0; color: #e0e0e0; }
+.typed-text { color: #ffb74d; font-weight: 600; }
+.cursor { color: #ffb74d; animation: blink 0.7s steps(1) infinite; }
+
+@keyframes blink { 0%,100% {opacity:1;} 50% {opacity:0;} }
+
+.button {
+  background-color: #D4AF37;
+  color: black;
+  border: none;
+  border-radius: 25px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background-color: #e8a500;
+  transform: scale(1.1);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.5);
+}
+
+@keyframes fadeIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform:translateY(0);} }
+
+/* Responsive */
+@media (max-width: 992px) { .main-topic { font-size: 2.5rem; } }
+@media (max-width: 576px) { .main-topic { font-size: 2rem; } .button { padding: 0.6rem 1.2rem; font-size:0.95rem; } }
+
+</style>
+
+<script>
+// Simple Typed Effect
+const words = ["India", "Bharat", "Aryawart", "Hindustan", "Bharatvarsha", "Jambudvipa", "Bharatkhanda"];
+let i = 0, currentWord = '', isDeleting = false;
+const typedText = document.getElementById('typedText');
+
+function type() {
+  const fullWord = words[i];
+  currentWord = isDeleting ? fullWord.substring(0, currentWord.length - 1) : fullWord.substring(0, currentWord.length + 1);
+  typedText.textContent = currentWord;
+
+  if (!isDeleting && currentWord === fullWord) setTimeout(() => { isDeleting=true; type(); }, 1000);
+  else if (isDeleting && currentWord === '') { isDeleting=false; i=(i+1)%words.length; setTimeout(type,200); }
+  else setTimeout(type, isDeleting ? 100 : 150);
+}
+type();
+</script>
+
+
+<!-- =========================
+     Top Categories Section
+========================= -->
+<section class="category" id="categories">
+  <h2 class="category-heading">Top Categories</h2>
+
+  <div class="container swiper mySwiper">
+    <div class="swiper-wrapper" style="padding: 10px 0;">
+      <div class="swiper-slide">
+        <a href="./job.html" class="category-card text-center">
+          <img src="./images/1761890627429.jpg" alt="Jobs" class="img-fluid" />
+          <p>Jobs</p>
+        </a>
+      </div>
+
+      <div class="swiper-slide">
+        <a href="./school.html" class="category-card text-center">
+          <img src="./images/images.jpeg" alt="Kids School" class="img-fluid" />
+          <p>Kids School</p>
+        </a>
+      </div>
+
+      <div class="swiper-slide">
+        <a href="./health.html" class="category-card text-center">
+          <img src="./images/stethescope.jpeg" alt="Health Care" class="img-fluid" />
+          <p>Health Care</p>
+        </a>
+      </div>
+
+      <div class="swiper-slide">
+        <a href="./tax.html" class="category-card text-center">
+          <img src="./images/images (1).jpeg" alt="Tax" class="img-fluid" />
+          <p>Tax</p>
+        </a>
+      </div>
+
+      <div class="swiper-slide">
+        <a href="./housing.html" class="category-card text-center">
+          <img src="./images/housing.webp" alt="Housing" class="img-fluid" />
+          <p>Housing</p>
+        </a>
+      </div>
+
+      <div class="swiper-slide">
+        <a href="./map.html" class="category-card text-center">
+          <img src="./images/1430100469-122_india1AD (1).jpg" alt="Our Map" class="img-fluid" />
+          <p>Our Map</p>
+        </a>
+      </div>
+
+      <div class="swiper-slide">
+        <a href="./hills.html" class="category-card text-center">
+          <img src="./images/photo-1750688650017-c3090567942f.avif" alt="Hills" class="img-fluid" />
+          <p>Hills</p>
+        </a>
+      </div>
+
+      <div class="swiper-slide">
+        <a href="./education.html" class="category-card text-center">
+          <img src="./images/graduation.png" alt="Higher Education" class="img-fluid" />
+          <p>Higher Education</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Swiper Controls -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</section>
+
+<style>
+/* =========================
+   Categories Section Styling
+========================= */
+.category {
+  padding: 4rem 2rem;
+  background: #f9fafb;
+  text-align: center;
+}
+
+.category-heading {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: 1px;
+}
+
+.category-card {
+  background: linear-gradient(135deg, #ffffff, #f3f7fa);
+  border-radius: 18px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #333;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.category-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.category-card p {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.15);
+}
+
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+.category-card:hover p {
+  color: #607d8b;
+}
+
+/* Swiper Buttons */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #607d8b;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  top: 45%;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background-color: rgba(0,0,0,0.2);
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .category-heading { font-size: 2rem; }
+  .category-card img { max-width: 130px; height: 100px; }
+}
+
+@media (max-width: 576px) {
+  .category-heading { font-size: 1.7rem; }
+  .category-card img { max-width: 100px; height: 90px; }
+  .swiper-button-next,
+  .swiper-button-prev { width: 30px; height: 30px; }
+}
+</style>
+
+<!-- <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const categoriesSwiper = new Swiper(".mySwiper", {
+    slidesPerView: 3,
+    spaceBetween: 20,
+    loop: true,
+    speed: 600,
+    autoplay: {
+      delay: 2500,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      0: { slidesPerView: 1, spaceBetween: 10 },
+      576: { slidesPerView: 2, spaceBetween: 15 },
+      768: { slidesPerView: 3, spaceBetween: 20 },
+      992: { slidesPerView: 4, spaceBetween: 25 },
+      1200: { slidesPerView: 5, spaceBetween: 30 },
+    },
+  });
+});
+</script> -->
+
+
+
+<div class="question">
+  <div class="left">
+    <h3 class="question-title">❓ Have a Question?</h3>
+    <p class="question-text">We’re here to help you with answers, guidance, and support.</p>
+    <div class="link">
+      <a href="./questions"><button class="btn-2">Post Your Question</button></a>
+    </div>
+  </div>
+  <div class="right">
+    <div class=" multiple-questions">
+      <p><span>1000+</span><br />Questions</p>
+    </div>
+    <div class=" multiple-questions">
+      <p><span>1000+</span><br />Active Members</p>
+    </div>
+  </div>
+</div>
+
+<style>
+/* ===========================
+   QUESTION SECTION - CLASSY & MODERN
+=========================== */
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff, #f9fafb);
+  color: #333;
+  padding: 50px 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+  transition: all 0.3s ease;
+}
+
+.question:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+}
+
+.question .left {
+  flex: 1;
+  min-width: 280px;
+}
+
+.question-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #222;
+  position: relative;
+}
+
+.question-title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #607d8b, #455a64);
+  margin-top: 8px;
+}
+
+.question-text {
+  font-size: 1.15rem;
+  margin-bottom: 25px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Button */
+.link .btn-2 {
+  background: linear-gradient(90deg, #607d8b, #455a64);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.link .btn-2:hover {
+  background: linear-gradient(90deg, #455a64, #37474f);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ===========================
+   RIGHT STATS SECTION
+=========================== */
+.question .right {
+  display: flex;
+  gap: 25px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.multiple-questions {
+  background:#f8f9fa;
+  padding: 28px 22px;
+  border-radius: 14px;
+  text-align: center;
+  flex: 1;
+  min-width: 150px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.08);
+}
+
+.multiple-questions:hover {
+  background: #f1f5f9;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.multiple-questions span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #607d8b;
+  margin-bottom: 6px;
+}
+
+.multiple-questions p {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.4;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 992px) {
+  .question {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 25px;
+  }
+
+  .question .right {
+    justify-content: center;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .question-title {
+    font-size: 1.6rem;
+  }
+
+  .question-text {
+    font-size: 1rem;
+  }
+
+  .link .btn-2 {
+    padding: 0.65rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .multiple-questions {
+    padding: 20px 15px;
+  }
+
+  .multiple-questions span {
+    font-size: 1.6rem;
+  }
+}
+</style>
+
+  <div class="top-questions">
+    <div class="right-bottom">
+      <h3>Top Questions</h3>
+      <div class="right-bottom-content">
+        <p><i class="fa-regular fa-star"></i>&nbsp;&nbsp;
+          How to relocate to India with kids? <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>3 Answer
+            /&nbsp;</span>&nbsp;<span><i class="fa-regular fa-eye">&nbsp;</i>120 views</span></p>
+        <p><i class="fa-regular fa-star"></i>&nbsp;&nbsp;
+          How to relocate to India with kids? <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>3 Answer
+            /&nbsp;</span>&nbsp;<span><i class="fa-regular fa-eye">&nbsp;</i>110 views</span></p>
+        <p><i class="fa-regular fa-star"></i>&nbsp;&nbsp;
+          How to relocate to India with kids? <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>3 Answer
+            /&nbsp;</span>&nbsp;<span><i class="fa-regular fa-eye">&nbsp;</i>105 views</span></p>
+        <p><i class="fa-regular fa-star"></i>&nbsp;&nbsp;
+          How to relocate to India with kids? <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>3 Answer
+            /&nbsp;</span>&nbsp;<span><i class="fa-regular fa-eye">&nbsp;</i>88 views</span></p>
+      </div>
+    </div>
+    <div class="left-bottom">
+      <h3>Top Questions</h3>
+      <div class="questions">
+        <p><span>1000+</span>&nbsp; Questions analyze <span>100+</span></p>
+      </div>
+      <div class="questions">
+        <p><span>1000+</span>&nbsp; Active Members</p>
+      </div>
+      <div class="community">
+        <div class="community-item">
+          <h4>Join the community</h4>
+          <p>Want to share community</p>
+          <a href="./joincommunity.html"><button>Join Now</button></a> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Answers Modal -->
+<div class="modal fade" id="answersModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="answersModalTitle">Answers</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="answersModalBody">
+        <p>Loading...</p>
+      </div>
+      <div class="modal-footer">
+        <form id="submitAnswerForm" class="w-100 d-flex flex-column">
+          <textarea id="answerText" class="form-control mb-2" placeholder="Write your answer..." required></textarea>
+          <button type="submit" class="btn btn-success w-100">Submit Answer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #answersModalBody {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+</style>
+
+  <div class="checklist-section" style="max-width: 90%; padding: 3rem 4rem 4rem !important  ;">
+    <h2 class="container section-title">🧳 Checklist to Return to India</h2> 
+    <p class="container section-subtitle">Make your transition smooth and stress-free</p>
+    <div class="checklist-grid">
+      <div class="container check-item">
+        <i class="fa-solid fa-passport"></i>
+        <h4>Visa & Documents</h4>
+        <p>Ensure passports, OCI cards, and ID proofs are updated.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-boxes-packing"></i>
+        <h4>Shipping & Packing</h4>
+        <p>Coordinate movers, customs documents, and shipment dates.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-building-columns"></i>
+        <h4>Banking</h4>
+        <p>Set up NRE/NRO accounts and update tax details.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-house-user"></i>
+        <h4>Home Setup</h4>
+        <p>Rent/buy property and activate utilities in advance.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-stethoscope"></i>
+        <h4>Healthcare</h4>
+        <p>Research hospitals and carry health records with you.</p>
+      </div>
+      <div class="check-item">
+        <i class="fa-solid fa-school"></i>
+        <h4>Schooling</h4>
+        <p>Apply for admissions and prepare educational documents.</p>
+      </div>
+    </div>
+  </div>
+  <style>
+    
+/* GRID LAYOUT */
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.check-item {
+  padding: 30px 20px;
+  border-radius: 14px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid #f1f5f9;
+}
+
+.check-item:hover {
+  transform: translateY(-5px);
+}
+
+/* ICON STYLE */
+.check-item i {
+  font-size: 2.3rem;
+  margin-bottom: 18px;
+  transition: color 0.3s ease;
+}
+
+
+.check-item h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.check-item p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .check-item {
+    padding: 25px 18px;
+  }
+}
+  </style>
+
+<!-- Feedback Section on Homepage -->
+<section class="feedback-section">
+  <h2>💬 What People Say</h2>
+
+  <div class="container swiper feedback-swiper">
+    <div class="container swiper-wrapper" style="padding: 20px !important;">
+
+      <!-- Feedback Item 1 -->
+      <div class="swiper-slide feedback-item">
+        <div class="feedback-header">
+          <div class="container feedback-user">
+            <h4>Ravi Kumar</h4>
+            <p>ravi@example.com</p>
+          </div>
+        </div>
+        <p class="feedback-message">"Great platform for returning NRIs!"</p>
+        <div class="feedback-rating">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Feedback Item 2 -->
+      <div class="swiper-slide feedback-item">
+        <div class="feedback-header">
+          <div class="container feedback-user">
+            <h4>Anita Sharma</h4>
+            <p>anita@example.com</p>
+          </div>
+        </div>
+        <p class="feedback-message">"Very helpful tips and resources."</p>
+        <div class="feedback-rating">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Feedback Item 3 -->
+      <div class="swiper-slide feedback-item">
+        <div class="feedback-header">
+          <div class="container feedback-user">
+            <h4>Sunil Verma</h4>
+            <p>sunil@example.com</p>
+          </div>
+        </div>
+        <p class="feedback-message">"Smooth experience with the guidance."</p>
+        <div class="feedback-rating">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Feedback Item 4 -->
+      <div class="swiper-slide feedback-item">
+        <div class="feedback-header">
+          <div class="container feedback-user">
+            <h4>Priya Singh</h4>
+            <p>priya@example.com</p>
+          </div>
+        </div>
+        <p class="feedback-message">"Fantastic support and community!"</p>
+        <div class="feedback-rating">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Feedback Item 5 -->
+      <div class="swiper-slide feedback-item">
+        <div class="feedback-header">
+          <div class="container feedback-user">
+            <h4>Rohan Mehta</h4>
+            <p>rohan@example.com</p>
+          </div>
+        </div>
+        <p class="feedback-message">"Helped me connect with mentors quickly."</p>
+        <div class="feedback-rating">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Feedback Item 6 -->
+      <div class="swiper-slide feedback-item">
+        <div class="feedback-header">
+          <div class="container feedback-user">
+            <h4>Deepa Rani</h4>
+            <p>deepa@example.com</p>
+          </div>
+        </div>
+        <p class="feedback-message">"A smooth platform to share experiences and tips."</p>
+        <div class="feedback-rating">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+      </div>
+
+      <!-- Feedback Item 7 -->
+      <div class="swiper-slide feedback-item">
+        <div class="feedback-header">
+          <div class="container feedback-user">
+            <h4>Ajay Patel</h4>
+            <p>ajay@example.com</p>
+          </div>
+        </div>
+        <p class="feedback-message">"Excellent guidance for first-time returnees."</p>
+        <div class="feedback-rating">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Swiper Buttons -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+
+  <!-- See More Button -->
+  <div class="see-more-container" style="text-align:center; margin-top:20px;">
+    <a href="./feedback.html" class="btn btn-primary">See More...</a>
+  </div>
+</section>
+
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const feedbackSwiper = new Swiper(".feedback-swiper", {
+    slidesPerView: 3,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: ".feedback-section .swiper-button-next",
+      prevEl: ".feedback-section .swiper-button-prev",
+    },
+    breakpoints: {
+      0: { slidesPerView: 1, spaceBetween: 10 },
+      576: { slidesPerView: 1, spaceBetween: 15 },
+      768: { slidesPerView: 2, spaceBetween: 20 },
+      992: { slidesPerView: 3, spaceBetween: 25 },
+      1200: { slidesPerView: 4, spaceBetween: 30 },
+    },
+  });
+</script>
+
+<style>
+  
+/* ===========================
+   FEEDBACK SECTION - COLORFUL
+=========================== */
+.feedback-section {
+  padding: 70px 35px;
+  background: #f3f7fa;
+  text-align: center;
+  color: #333;
+  border-radius: 12px;
+}
+
+.feedback-section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #1f2937; /* dark slate */
+  letter-spacing: 1px;
+}
+
+/* Swiper Container */
+.feedback-swiper {
+  padding-bottom: 50px;
+}
+
+/* Feedback Card */
+.feedback-item {
+  background: linear-gradient(135deg, #ffffff, #f0f4f8);
+  border-radius: 18px;
+  padding: 25px 20px;
+  max-width: 380px;
+  margin: auto;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #1f2937;
+}
+
+.feedback-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Header with Avatar */
+.feedback-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.feedback-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 14px;
+  border: 2px solid #ff6b6b; /* coral accent */
+  background: #fff3f3;
+}
+
+.feedback-user h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.feedback-user p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Feedback Message */
+.feedback-message {
+  font-style: italic;
+  font-size: 1rem;
+  margin: 15px 0 20px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+/* Star Rating */
+.feedback-rating {
+  color: #facc15; /* gold */
+}
+
+.feedback-rating i {
+  margin: 0 2px;
+  font-size: 1.2rem;
+  color: #f59e0b; /* amber for filled stars */
+}
+
+/* Swiper Buttons */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #3b82f6; /* blue accent */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* See More Button */
+.see-more-container {
+  margin-top: 25px;
+}
+
+.see-more-container .btn {
+  background: linear-gradient(90deg, #607d8b, #455a64);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.see-more-container .btn:hover {
+  background: linear-gradient(90deg, #455a64, #37474f);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .feedback-section {
+    padding: 50px 15px;
+  }
+
+  .feedback-item {
+    max-width: 95%;
+    padding: 20px 15px;
+  }
+
+  .feedback-section h2 {
+    font-size: 1.6rem;
+  }
+}
+</style>
+
+<!-- Swiper CSS -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+/>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // ===== Categories Swiper =====
+  const categoriesSwiper = new Swiper(".mySwiper", {
+    slidesPerView: 3,
+    spaceBetween: 20,
+    loop: true,
+    speed: 600,
+    autoplay: {
+      delay: 2500,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+      0: { slidesPerView: 1, spaceBetween: 10 },
+      576: { slidesPerView: 2, spaceBetween: 15 },
+      768: { slidesPerView: 3, spaceBetween: 20 },
+      992: { slidesPerView: 4, spaceBetween: 25 },
+      1200: { slidesPerView: 5, spaceBetween: 30 },
+    },
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // ===== Feedback Swiper =====
+  const feedbackSwiper = new Swiper(".feedback-swiper", {
+    slidesPerView: 3,
+    spaceBetween: 20,
+    loop: true,
+    loopFillGroupWithBlank: true,
+    speed: 600,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: ".feedback-section .swiper-button-next",
+      prevEl: ".feedback-section .swiper-button-prev",
+    },
+    breakpoints: {
+      0: { slidesPerView: 1, spaceBetween: 10 },
+      576: { slidesPerView: 1, spaceBetween: 15 },
+      768: { slidesPerView: 2, spaceBetween: 20 },
+      992: { slidesPerView: 3, spaceBetween: 25 },
+      1200: { slidesPerView: 4, spaceBetween: 30 },
+    },
+  });
+});
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+  const toggleThemeBtn = document.getElementById("toggleTheme");
+
+  toggleThemeBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    document.body.classList.toggle("dark-theme");
+
+    // Save theme preference in localStorage
+    if (document.body.classList.contains("dark-theme")) {
+      localStorage.setItem("theme", "dark");
+    } else {
+      localStorage.setItem("theme", "light");
+    }
+  });
+
+  // Apply saved theme on load
+  window.addEventListener("DOMContentLoaded", () => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-theme");
+    }
+  });
+</script>
+
+<!-- Footer -->
+<footer class="footer" style="border-radius: 0 !important; margin-top: 0px; background-color:#1f5681; color:#fff; padding:40px 0;">
+  <div class="container footer-head" style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+
+    <!-- Social Media -->
+    <div class="social-media">
+      <h4>Subscribe</h4>
+      <div>
+        <a href="#" class="social-link instagram" target="_blank">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link facebook" target="_blank">
+          <i class="fa-brands fa-facebook"></i> Facebook
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link youtube" target="_blank">
+          <i class="fa-brands fa-youtube"></i> YouTube
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link twitter" target="_blank">
+          <i class="fa-brands fa-twitter"></i> Twitter
+        </a>
+      </div>
+    </div>
+
+    <!-- Support Links -->
+    <div class="support">
+      <h4>Support</h4>
+      <a href="./helpcenter.html" style="display:block; color:#fff; text-decoration:none; margin-bottom:5px;">Help Center</a>
+      <a href="./termservice.html" style="display:block; color:#fff; text-decoration:none; margin-bottom:5px;">Terms of Service</a>
+      <a href="./privacypolicy.html" style="display:block; color:#fff; text-decoration:none;">Privacy Policy</a>
+    </div>
+
+    <!-- Visit Info -->
+    <div class="visit">
+      <h4>Visit Us</h4>
+      <p class="visit-text">
+        Back To India HQ<br>
+        New Delhi, India<br>
+        <span>Mon - Fri: 10am - 6pm</span>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="line" style="height:1px;"></div>
+
+  <footer class="text-center py-3 text-white">
+    <p>© 2025 Back To India. All rights reserved.</p>
+  </footer>
+</footer>
+
+<!-- Feedback Button (Bottom Right) -->
+<button id="feedbackBtn" class="feedback-btn" style="position:fixed; bottom:20px; right:20px; background:#607d8b; color:#fff; border:none; padding:12px 16px; border-radius:50px; cursor:pointer; font-size:16px; box-shadow:0 4px 12px rgba(0,0,0,0.3); z-index:999;">
+  <i class="fa-solid fa-comment"></i> Feedback
+</button>
+
+<!-- Feedback Modal -->
+<div id="feedbackModal" class="feedback-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
+  <div class="feedback-modal-content" style="background:#fff; padding:30px; border-radius:14px; width:90%; max-width:500px; position:relative;">
+    <span class="close-feedback" style="position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer;">&times;</span>
+    <h4 style="margin-bottom:15px;">Submit Feedback</h4>
+    <form id="feedbackForm" style="display:flex; flex-direction:column; gap:10px;">
+      <input type="text" id="feedbackName" placeholder="Your Name" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+      <input type="email" id="feedbackEmail" placeholder="Your Email" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+      <textarea id="feedbackMessage" rows="4" placeholder="Your Feedback..." required style="padding:10px; border-radius:6px; border:1px solid #ccc;"></textarea>
+      <div class="feedback-rating" id="feedbackRating" style="display:flex; gap:5px; font-size:20px; cursor:pointer;">
+        <span data-value="1">&#9733;</span>
+        <span data-value="2">&#9733;</span>
+        <span data-value="3">&#9733;</span>
+        <span data-value="4">&#9733;</span>
+        <span data-value="5">&#9733;</span>
+      </div>
+      <button type="submit" style="padding:10px; border:none; border-radius:6px; background:#607d8b; color:#fff; cursor:pointer;">Send Feedback</button>
+    </form>
+  </div>
+</div>
+
+<!-- Feedback Script -->
+<script>
+  const feedbackBtn = document.getElementById("feedbackBtn");
+  const feedbackModal = document.getElementById("feedbackModal");
+  const closeFeedback = document.querySelector(".close-feedback");
+
+  feedbackBtn.addEventListener("click", () => {
+    feedbackModal.style.display = "flex";
+  });
+
+  closeFeedback.addEventListener("click", () => {
+    feedbackModal.style.display = "none";
+  });
+
+  window.addEventListener("click", (e) => {
+    if (e.target === feedbackModal) {
+      feedbackModal.style.display = "none";
+    }
+  });
+
+  // Feedback rating stars
+  const stars = document.querySelectorAll("#feedbackRating span");
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      selectedRating = star.getAttribute("data-value");
+      stars.forEach(s => s.style.color = s.getAttribute("data-value") <= selectedRating ? "#facc15" : "#ccc");
+    });
+  });
+
+  // Feedback form submit
+  const feedbackForm = document.getElementById("feedbackForm");
+  feedbackForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert(`Thank you, ${document.getElementById("feedbackName").value}! Your feedback has been submitted.`);
+    feedbackForm.reset();
+    stars.forEach(s => s.style.color = "#ccc");
+    feedbackModal.style.display = "none";
+  });
+</script>
+
+</body>
+</html>

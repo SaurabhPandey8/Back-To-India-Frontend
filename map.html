@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Map - Back To India</title>
+
+  <!-- CSS & Fonts -->
+  <link rel="stylesheet" href="./css/healthstyle.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    body {
+      background: linear-gradient(to bottom, #f0f4f8, #ffffff);
+      font-family: "Poppins", sans-serif;
+      color: #333;
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      height: 300px;
+      background: linear-gradient(to right, rgba(0,0,0,0.4), rgba(0,0,0,0.1)),
+                  url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 2.8rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+    }
+
+    /* State Buttons */
+    .state-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      overflow-x: auto;
+      padding: 10px 20px;
+      scroll-behavior: smooth;
+    }
+
+    .state-buttons::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .state-buttons::-webkit-scrollbar-thumb {
+      background: #007bff;
+      border-radius: 3px;
+    }
+
+    .state-buttons button {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 2px solid #007bff;
+      color: #007bff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .state-buttons button:hover {
+      background: #007bff;
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .state-buttons button.active {
+      background: #28a745;
+      color: #fff;
+      border-color: #28a745;
+    }
+
+    iframe {
+      border-radius: 20px;
+      border: none;
+      width: 100%;
+      height: 500px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    iframe:hover {
+      transform: scale(1.01);
+    }
+
+    .card {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    @media (max-width: 576px) {
+      .state-buttons button {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<style>
+    /* ===== Simple Navbar (No Background) ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;  /* no background */
+      padding: 12px 20px;
+      color: #fff;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+    }
+
+    .navbar-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #cae3ab;
+    }
+
+    .navbar-logo:hover {
+      color: #facc15;
+      text-decoration: none;
+    }
+
+    /* ===== Navbar Links ===== */
+    .navbar-links {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: #f9fafb;
+      text-decoration: none;
+      padding: 6px 0px;
+      border-radius: 6px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .navbar-links a:hover {
+      color: #facc15;
+    }
+
+    /* ===== Dropdown ===== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #111827;
+      min-width: 180px;
+      border-radius: 6px;
+      padding: 8px 0;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      color: #f9fafb;
+    }
+
+    .dropdown-content a:hover {
+      background: #1f2937;
+      color: #facc15;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown.show .dropdown-content {
+      display: block;
+    }
+
+    /* ===== Hamburger (Mobile) ===== */
+    .navbar-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #facc15;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .navbar-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #111827;
+        flex-direction: column;
+        width: 220px;
+        display: none;
+        border-radius: 8px 0 0 8px;
+        padding: 15px;
+      }
+
+      .navbar-links.show {
+        display: flex;
+      }
+
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+        border-radius: 4px;
+        background: #111827;
+      }
+
+      .dropdown-content a {
+        padding: 8px 12px;
+      }
+
+      .navbar-toggle {
+        display: block;
+      }
+    }
+  </style>
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <a href="./home.html" style="text-decoration: none !important;">Back To India</a>
+    </div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <div class="navbar-links" id="navbarLinks">
+      <a href="./home.html">Home</a>
+
+      <div class="dropdown">
+        <a href="./category.html">Categories</a>
+        <div class="dropdown-content">
+          <!-- Static example categories -->
+          <a href="./jobs.html">Jobs</a>
+          <a href="./schools.html">Schools</a>
+          <a href="./housing.html">Housing</a>
+          <a href="./education.html">Higher Education</a>
+          <a href="./health.html">Health Care</a>
+    <a href="#">Our Map</a>
+    <a href="./hills.html">Hills</a>
+    <a href="./tax.html">Tax</a>
+        </div>
+      </div>
+
+      <a href="./questions.html">Questions</a>
+      <a href="./community.html">Community</a>
+      <a href="./contact.html">Contact</a>
+
+      <div class="dropdown">
+        <a href="#" id="settingsLink">
+          <i class="fa-solid fa-gear"></i> Settings
+        </a>
+        <div class="dropdown-content" style="left: -53px; max-width: 150px !important;">
+          <a href="./profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+          <a href="./logout.html"><i class="fa-solid fa-right-to-bracket"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Toggle Navbar (Mobile)
+    const hamburger = document.getElementById("hamburger");
+    const navbarLinks = document.getElementById("navbarLinks");
+
+    hamburger.addEventListener("click", () => {
+      navbarLinks.classList.toggle("show");
+    });
+
+    // Settings Dropdown (Click)
+    const settingsLink = document.getElementById("settingsLink");
+    settingsLink.addEventListener("click", function(e) {
+      e.preventDefault();
+      document.querySelectorAll(".dropdown").forEach(dd => {
+        if (dd !== this.parentElement) dd.classList.remove("show");
+      });
+      this.parentElement.classList.toggle("show");
+    });
+
+    // Close dropdowns if clicked outside
+    window.addEventListener("click", function(e) {
+      if (!settingsLink.parentElement.contains(e.target) && !hamburger.contains(e.target)) {
+        settingsLink.parentElement.classList.remove("show");
+        navbarLinks.classList.remove("show");
+      }
+    });
+  </script>
+  <!-- Header -->
+  <header class="header">
+    <h1>Explore Locations</h1>
+    <p>Click a state/UT to view its location on the map</p>
+  </header>
+
+  <section class="info-section">
+  <div class="state-buttons">
+
+    <!-- 28 Indian States -->
+    <button data-lat="31.1048" data-lng="77.1734"><i class="fa-solid fa-map-pin"></i> Himachal Pradesh</button>
+    <button data-lat="30.0668" data-lng="79.0193"><i class="fa-solid fa-map-pin"></i> Uttarakhand</button>
+    <button data-lat="29.0588" data-lng="76.0856"><i class="fa-solid fa-map-pin"></i> Haryana</button>
+    <button data-lat="28.7041" data-lng="77.1025"><i class="fa-solid fa-map-pin"></i> Delhi</button>
+    <button data-lat="31.1471" data-lng="75.3412"><i class="fa-solid fa-map-pin"></i> Punjab</button>
+    <button data-lat="26.8467" data-lng="80.9462"><i class="fa-solid fa-map-pin"></i> Uttar Pradesh</button>
+    <button data-lat="27.0238" data-lng="74.2179"><i class="fa-solid fa-map-pin"></i> Rajasthan</button>
+    <button data-lat="25.2138" data-lng="75.8648"><i class="fa-solid fa-map-pin"></i> Madhya Pradesh</button>
+    <button data-lat="18.5204" data-lng="73.8567"><i class="fa-solid fa-map-pin"></i> Maharashtra</button>
+    <button data-lat="22.2587" data-lng="71.1924"><i class="fa-solid fa-map-pin"></i> Gujarat</button>
+    <button data-lat="15.2993" data-lng="74.1240"><i class="fa-solid fa-map-pin"></i> Goa</button>
+    <button data-lat="19.6012" data-lng="75.5520"><i class="fa-solid fa-map-pin"></i> Telangana</button>
+    <button data-lat="17.3850" data-lng="78.4867"><i class="fa-solid fa-map-pin"></i> Andhra Pradesh</button>
+    <button data-lat="15.3173" data-lng="75.7139"><i class="fa-solid fa-map-pin"></i> Karnataka</button>
+    <button data-lat="11.1271" data-lng="78.6569"><i class="fa-solid fa-map-pin"></i> Tamil Nadu</button>
+    <button data-lat="10.8505" data-lng="76.2711"><i class="fa-solid fa-map-pin"></i> Kerala</button>
+    <button data-lat="23.2599" data-lng="77.4126"><i class="fa-solid fa-map-pin"></i> Chhattisgarh</button>
+    <button data-lat="23.4733" data-lng="77.9470"><i class="fa-solid fa-map-pin"></i> Jharkhand</button>
+    <button data-lat="25.0961" data-lng="85.3131"><i class="fa-solid fa-map-pin"></i> Bihar</button>
+    <button data-lat="22.9868" data-lng="87.8550"><i class="fa-solid fa-map-pin"></i> West Bengal</button>
+    <button data-lat="26.2006" data-lng="92.9376"><i class="fa-solid fa-map-pin"></i> Assam</button>
+    <button data-lat="25.4670" data-lng="91.3662"><i class="fa-solid fa-map-pin"></i> Meghalaya</button>
+    <button data-lat="23.1645" data-lng="92.9376"><i class="fa-solid fa-map-pin"></i> Mizoram</button>
+    <button data-lat="24.6637" data-lng="93.9063"><i class="fa-solid fa-map-pin"></i> Manipur</button>
+    <button data-lat="27.1023" data-lng="93.6920"><i class="fa-solid fa-map-pin"></i> Arunachal Pradesh</button>
+    <button data-lat="25.5788" data-lng="91.8933"><i class="fa-solid fa-map-pin"></i> Tripura</button>
+    <button data-lat="23.7451" data-lng="91.7468"><i class="fa-solid fa-map-pin"></i> Nagaland</button>
+    <button data-lat="27.5330" data-lng="88.5122"><i class="fa-solid fa-map-pin"></i> Sikkim</button>
+
+  </div>
+</section>
+
+
+  <!-- Map -->
+  <section class="info-section" style="background:#eef5ff;">
+    <div class="map-container">
+      <iframe id="mapFrame"
+              src="https://www.google.com/maps?q=28.5355,77.3910&z=5&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+<!-- Related Questions -->
+<section class="info-section" style="background:#f9f9f9; padding:40px 20px;">
+  <div class="container">
+    <h3 class="mb-4 text-center">🗺️ Location & Map Related Questions</h3>
+
+    <div id="mapQuestionsContainer" class="row">
+
+      <!-- Question 1 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="#" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">
+              <strong>Rohit Verma</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 120 Views
+              </span>
+            </div>
+            <h5 class="card-title mt-2 text-dark">How to find the nearest metro station on maps?</h5>
+            <p class="card-text text-dark">I am new to Bangalore and need to locate the closest metro station from my workplace...</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="#" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">
+              <strong>Ananya Singh</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 98 Views
+              </span>
+            </div>
+            <h5 class="card-title mt-2 text-dark">Which map app is best for traffic updates in India?</h5>
+            <p class="card-text text-dark">I want real-time traffic information for daily commuting. Suggestions please...</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="#" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">
+              <strong>Manish Patel</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 210 Views
+              </span>
+            </div>
+            <h5 class="card-title mt-2 text-dark">How accurate are village boundaries on online maps?</h5>
+            <p class="card-text text-dark">I am checking some land areas and want to know if online maps show correct village limits...</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="#" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">
+              <strong>Priya Das</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 155 Views
+              </span>
+            </div>
+            <h5 class="card-title mt-2 text-dark">How to share my live location safely?</h5>
+            <p class="card-text text-dark">Is there any secure method to share live location for a short time only?</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="#" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2" width="40" height="40" alt="User">
+              <strong>Arjun Mehta</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 174 Views
+              </span>
+            </div>
+            <h5 class="card-title mt-2 text-dark">Best way to mark property location on Google Maps?</h5>
+            <p class="card-text text-dark">I want to add a pin to show the exact plot location for buyers...</p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+<!-- Pagination (Static) -->
+    <nav>
+      <ul class="pagination justify-content-center mt-4">
+        <li class="page-item disabled"><a class="page-link">Previous</a></li>
+        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link">Next</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="footer" style="border-radius: 0 !important; margin-top: 0px; background-color:#1f5681; color:#fff; padding:40px 0;">
+  <div class="container footer-head" style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+
+    <!-- Social Media -->
+    <div class="social-media">
+      <h4>Subscribe</h4>
+      <div>
+        <a href="#" class="social-link instagram" target="_blank">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link facebook" target="_blank">
+          <i class="fa-brands fa-facebook"></i> Facebook
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link youtube" target="_blank">
+          <i class="fa-brands fa-youtube"></i> YouTube
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link twitter" target="_blank">
+          <i class="fa-brands fa-twitter"></i> Twitter
+        </a>
+      </div>
+    </div>
+
+    <!-- Support Links -->
+    <div class="support">
+      <h4>Support</h4>
+      <a href="./helpcenter.html" style="display:block; color:#fff; text-decoration:none; margin-bottom:5px;">Help Center</a>
+      <a href="./termservice.html" style="display:block; color:#fff; text-decoration:none; margin-bottom:5px;">Terms of Service</a>
+      <a href="./privacypolicy.html" style="display:block; color:#fff; text-decoration:none;">Privacy Policy</a>
+    </div>
+
+    <!-- Visit Info -->
+    <div class="visit">
+      <h4>Visit Us</h4>
+      <p class="visit-text">
+        Back To India HQ<br>
+        New Delhi, India<br>
+        <span>Mon - Fri: 10am - 6pm</span>
+      </p>
+    </div>
+
+  </div>
+
+<div class="line" style="height:1px;"></div>
+
+  <footer class="text-center py-3 text-white">
+    <p>© 2025 Back To India. All rights reserved.</p>
+  </footer>
+</footer>
+
+<!-- Feedback Button (Bottom Right) -->
+<button id="feedbackBtn" class="feedback-btn" style="position:fixed; bottom:20px; right:20px; background:#607d8b; color:#fff; border:none; padding:12px 16px; border-radius:50px; cursor:pointer; font-size:16px; box-shadow:0 4px 12px rgba(0,0,0,0.3); z-index:999;">
+  <i class="fa-solid fa-comment"></i> Feedback
+</button>
+
+<!-- Feedback Modal -->
+<div id="feedbackModal" class="feedback-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
+  <div class="feedback-modal-content" style="background:#fff; padding:30px; border-radius:14px; width:90%; max-width:500px; position:relative;">
+    <span class="close-feedback" style="position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer;">&times;</span>
+    <h4 style="margin-bottom:15px;">Submit Feedback</h4>
+    <form id="feedbackForm" style="display:flex; flex-direction:column; gap:10px;">
+      <input type="text" id="feedbackName" placeholder="Your Name" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+      <input type="email" id="feedbackEmail" placeholder="Your Email" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+      <textarea id="feedbackMessage" rows="4" placeholder="Your Feedback..." required style="padding:10px; border-radius:6px; border:1px solid #ccc;"></textarea>
+      <div class="feedback-rating" id="feedbackRating" style="display:flex; gap:5px; font-size:20px; cursor:pointer;">
+        <span data-value="1">&#9733;</span>
+        <span data-value="2">&#9733;</span>
+        <span data-value="3">&#9733;</span>
+        <span data-value="4">&#9733;</span>
+        <span data-value="5">&#9733;</span>
+      </div>
+      <button type="submit" style="padding:10px; border:none; border-radius:6px; background:#607d8b; color:#fff; cursor:pointer;">Send Feedback</button>
+    </form>
+  </div>
+</div>
+<!-- Feedback Script -->
+<script>
+  const feedbackBtn = document.getElementById("feedbackBtn");
+  const feedbackModal = document.getElementById("feedbackModal");
+  const closeFeedback = document.querySelector(".close-feedback");
+
+  feedbackBtn.addEventListener("click", () => {
+    feedbackModal.style.display = "flex";
+  });
+
+  closeFeedback.addEventListener("click", () => {
+    feedbackModal.style.display = "none";
+  });
+
+  window.addEventListener("click", (e) => {
+    if (e.target === feedbackModal) {
+      feedbackModal.style.display = "none";
+    }
+  });
+
+  // Feedback rating stars
+  const stars = document.querySelectorAll("#feedbackRating span");
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      selectedRating = star.getAttribute("data-value");
+      stars.forEach(s => s.style.color = s.getAttribute("data-value") <= selectedRating ? "#facc15" : "#ccc");
+    });
+  });
+
+  // Feedback form submit
+  const feedbackForm = document.getElementById("feedbackForm");
+  feedbackForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert(`Thank you, ${document.getElementById("feedbackName").value}! Your feedback has been submitted.`);
+    feedbackForm.reset();
+    stars.forEach(s => s.style.color = "#ccc");
+    feedbackModal.style.display = "none";
+  });
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+ <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.state-buttons button');
+    const mapFrame = document.getElementById('mapFrame');
+
+    if (!buttons.length || !mapFrame) return;
+
+    // Add smooth transition effect for map loading
+    mapFrame.style.transition = 'opacity 0.4s ease';
+    mapFrame.style.opacity = '1';
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lat = btn.dataset.lat;
+        const lng = btn.dataset.lng;
+
+        if (!lat || !lng) return;
+
+        // Smooth fade-out before map updates
+        mapFrame.style.opacity = '0';
+
+        setTimeout(() => {
+          mapFrame.src = `https://www.google.com/maps?q=${lat},${lng}&z=6&output=embed`;
+
+          // Fade back in after map updates
+          setTimeout(() => {
+            mapFrame.style.opacity = '1';
+          }, 300);
+        }, 200);
+
+        // Update active button state
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Optional: set first button active by default
+    if (buttons[0]) {
+      buttons[0].classList.add('active');
+      const lat = buttons[0].dataset.lat;
+      const lng = buttons[0].dataset.lng;
+      mapFrame.src = `https://www.google.com/maps?q=${lat},${lng}&z=6&output=embed`;
+    }
+  });
+</script>
+</body>
+</html>

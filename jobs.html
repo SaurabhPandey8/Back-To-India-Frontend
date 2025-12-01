@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jobs Questions - Back To India</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/questionsstyle.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #333;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .header {
+      position: relative;
+      height: 320px;
+      background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.3)),
+                  url('./images/photo-1504384308090-c894fdcc538d.jpeg') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 2.8rem;
+      letter-spacing: 1px;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* 🌍 Jobs in India Section */
+    .content-section {
+      background-color: #fff;
+      padding: 70px 20px;
+    }
+
+    .content-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 25px;
+    }
+
+    .content-section p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .highlight-box {
+      display: flex;
+      align-items: center;
+      background: #f1f5ff;
+      border-left: 5px solid #007bff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+    }
+
+    .highlight-box i {
+      color: #007bff;
+      font-size: 1.8rem;
+      margin-right: 15px;
+    }
+
+    /* 🏆 India’s Top Jobs Section */
+    .top-jobs-section {
+      padding: 70px 20px;
+      background: linear-gradient(135deg, #eef5ff, #ffffff);
+    }
+
+    .top-jobs-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #222;
+    }
+
+    .job-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      padding: 25px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .job-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+    }
+
+    .job-card i {
+      font-size: 2.5rem;
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    .job-card h5 {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .job-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* 💡 Career & Work Culture Section */
+    .info-section {
+      padding: 70px 20px;
+      background: #f9f9f9;
+    }
+
+    .info-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #222;
+    }
+
+    .career-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      padding: 25px;
+      text-align: center;
+      transition: 0.3s;
+      height: 100%;
+    }
+
+    .career-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+    }
+
+    .career-card i {
+      font-size: 2rem;
+      color: #007bff;
+      margin-bottom: 15px;
+    }
+
+    .career-card h5 {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .career-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: none;
+      background: #fff;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .card-text {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+   
+  </style>
+</head>
+
+<body>
+<style>
+    /* ===== Simple Navbar (No Background) ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;  /* no background */
+      padding: 12px 20px;
+      color: #fff;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+    }
+
+    .navbar-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #cae3ab;
+    }
+
+    .navbar-logo:hover {
+      color: #facc15;
+      text-decoration: none;
+    }
+
+    /* ===== Navbar Links ===== */
+    .navbar-links {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: #f9fafb;
+      text-decoration: none;
+      padding: 6px 0px;
+      border-radius: 6px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .navbar-links a:hover {
+      color: #facc15;
+    }
+
+    /* ===== Dropdown ===== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #111827;
+      min-width: 180px;
+      border-radius: 6px;
+      padding: 8px 0;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      color: #f9fafb;
+    }
+
+    .dropdown-content a:hover {
+      background: #1f2937;
+      color: #facc15;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown.show .dropdown-content {
+      display: block;
+    }
+
+    /* ===== Hamburger (Mobile) ===== */
+    .navbar-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #facc15;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .navbar-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #111827;
+        flex-direction: column;
+        width: 220px;
+        display: none;
+        border-radius: 8px 0 0 8px;
+        padding: 15px;
+      }
+
+      .navbar-links.show {
+        display: flex;
+      }
+
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+        border-radius: 4px;
+        background: #111827;
+      }
+
+      .dropdown-content a {
+        padding: 8px 12px;
+      }
+
+      .navbar-toggle {
+        display: block;
+      }
+    }
+  </style>
+  <nav class="navbar">
+    <div class="navbar-logo">
+      <a href="./home.html" style="text-decoration: none !important;">Back To India</a>
+    </div>
+
+    <div class="navbar-toggle" id="hamburger">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <div class="navbar-links" id="navbarLinks">
+      <a href="./home.html">Home</a>
+
+      <div class="dropdown">
+        <a href="./category.html">Categories</a>
+        <div class="dropdown-content">
+          <!-- Static example categories -->
+          <a href="#">Jobs</a>
+          <a href="./schools.html">Schools</a>
+          <a href="./housing.html">Housing</a>
+          <a href="./education.html">Higher Education</a>
+          <a href="./health.html">Health Care</a>
+    <a href="./map.html">Our Map</a>
+    <a href="./hills.html">Hills</a>
+    <a href="./tax.html">Tax</a>
+        </div>
+      </div>
+
+      <a href="./questions.html">Questions</a>
+      <a href="./community.html">Community</a>
+      <a href="./contact.html">Contact</a>
+
+      <div class="dropdown">
+        <a href="#" id="settingsLink">
+          <i class="fa-solid fa-gear"></i> Settings
+        </a>
+        <div class="dropdown-content" style="left: -53px; max-width: 150px !important;">
+          <a href="./profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+          <a href="./logout.html"><i class="fa-solid fa-right-to-bracket"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Toggle Navbar (Mobile)
+    const hamburger = document.getElementById("hamburger");
+    const navbarLinks = document.getElementById("navbarLinks");
+
+    hamburger.addEventListener("click", () => {
+      navbarLinks.classList.toggle("show");
+    });
+
+    // Settings Dropdown (Click)
+    const settingsLink = document.getElementById("settingsLink");
+    settingsLink.addEventListener("click", function(e) {
+      e.preventDefault();
+      document.querySelectorAll(".dropdown").forEach(dd => {
+        if (dd !== this.parentElement) dd.classList.remove("show");
+      });
+      this.parentElement.classList.toggle("show");
+    });
+
+    // Close dropdowns if clicked outside
+    window.addEventListener("click", function(e) {
+      if (!settingsLink.parentElement.contains(e.target) && !hamburger.contains(e.target)) {
+        settingsLink.parentElement.classList.remove("show");
+        navbarLinks.classList.remove("show");
+      }
+    });
+  </script>
+
+ <header class="header category-header">
+  <div class="header-overlay"></div>
+
+  <div class="header-content">
+    <h1>Jobs</h1>
+    <p>This is the description of the Jobs. Explore useful information and top insights.</p>
+  </div>
+</header>
+
+<!-- Job Overview Section -->
+<section class="content-section text-center">
+  <div class="container">
+
+    <h2>Job Opportunities in India</h2>
+
+    <p class="lead mb-4">
+      Explore career options, hiring trends, and relocation-friendly companies
+      to help you restart your professional journey in India.
+    </p>
+
+    <p>
+      India offers a rapidly growing job market across technology, finance,
+      healthcare, education, and startup sectors. Whether you are an IT
+      professional, a manager, or looking for flexible work options,
+      there are many opportunities waiting for you.
+    </p>
+
+    <!-- Highlight Box -->
+    <div class="highlight-box" style="
+      margin-top: 25px;
+      background: #f8f9fa;
+      border-left: 4px solid #007bff;
+      padding: 15px 20px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      justify-content: center;
+    ">
+      <i class="fa-solid fa-briefcase" style="font-size: 28px; color: #007bff;"></i>
+
+      <div>
+        <strong>Key Insight:</strong>
+        Many top Indian companies welcome returning NRIs and offer hybrid
+        or remote work benefits.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Top Jobs Section -->
+<section class="top-jobs-section">
+  <div class="container">
+
+    <h2 class="text-center mb-4" style="line-height: 3; font-family: 'Orbitron', sans-serif;">
+      Top Job Opportunities
+    </h2>
+
+    <div class="row g-4 text-center">
+
+      <!-- Job Card 1 -->
+      <div class="col-md-4">
+        <div class="job-card">
+          <i class="fa-solid fa-laptop-code"></i>
+          <h5>Software Developer</h5>
+          <p>High-demand roles in full-stack, backend, and cloud engineering.</p>
+        </div>
+      </div>
+
+      <!-- Job Card 2 -->
+      <div class="col-md-4">
+        <div class="job-card">
+          <i class="fa-solid fa-chart-line"></i>
+          <h5>Data Analyst</h5>
+          <p>Work with analytics, dashboards, and business intelligence tools.</p>
+        </div>
+      </div>
+
+      <!-- Job Card 3 -->
+      <div class="col-md-4">
+        <div class="job-card">
+          <i class="fa-solid fa-user-tie"></i>
+          <h5>Project Manager</h5>
+          <p>Lead teams, manage clients, and handle end-to-end project delivery.</p>
+        </div>
+      </div>
+
+      <!-- Job Card 4 -->
+      <div class="col-md-4">
+        <div class="job-card">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <h5>Healthcare Professional</h5>
+          <p>Growing demand for nurses, lab technicians, and medical assistants.</p>
+        </div>
+      </div>
+
+      <!-- Job Card 5 -->
+      <div class="col-md-4">
+        <div class="job-card">
+          <i class="fa-solid fa-people-group"></i>
+          <h5>HR Specialist</h5>
+          <p>Talent acquisition, onboarding, and employee engagement roles.</p>
+        </div>
+      </div>
+
+      <!-- Job Card 6 -->
+      <div class="col-md-4">
+        <div class="job-card">
+          <i class="fa-solid fa-briefcase"></i>
+          <h5>Business Analyst</h5>
+          <p>Bridge business needs and IT solutions through analysis.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Types / Career & Work Culture Section -->
+<section class="info-section">
+  <div class="container">
+
+    <h2 class="text-center mb-4">Career & Work Culture</h2>
+
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-md-4">
+        <div class="career-card">
+          <i class="fa-solid fa-people-arrows"></i>
+          <h5>Collaborative Work Environment</h5>
+          <p>Indian workplaces focus heavily on teamwork, cross-functional collaboration, and knowledge sharing.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-4">
+        <div class="career-card">
+          <i class="fa-solid fa-clock"></i>
+          <h5>Flexible Working Hours</h5>
+          <p>Many companies now support hybrid work models, allowing a balance between office and remote work.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-4">
+        <div class="career-card">
+          <i class="fa-solid fa-briefcase"></i>
+          <h5>Professional Growth</h5>
+          <p>Fast-growing sectors like IT, finance, and healthcare provide strong opportunities for career advancement.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-4">
+        <div class="career-card">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h5>Training & Upskilling</h5>
+          <p>Many Indian companies offer certification programs, internal learning platforms, and continuous training.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-md-4">
+        <div class="career-card">
+          <i class="fa-solid fa-user-check"></i>
+          <h5>Work-Life Balance</h5>
+          <p>Organizations increasingly promote mental wellness, leave benefits, and flexible schedules for employees.</p>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-md-4">
+        <div class="career-card">
+          <i class="fa-solid fa-handshake-angle"></i>
+          <h5>Respect & Inclusivity</h5>
+          <p>Modern workplaces value diversity and equal opportunity, welcoming employees from different backgrounds.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Questions Section -->
+<section class="info-section">
+  <div class="container">
+
+    <h2 class="text-center mb-4">Recent Job-related Questions</h2>
+
+    <div id="jobQuestionsContainer" class="row g-4">
+
+      <!-- Question 1 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="/questions/1" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2"
+                   width="40" height="40" alt="User">
+              <strong>Rahul Sharma</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 120 Views
+              </span>
+            </div>
+
+            <h5 class="card-title mt-2">How to get a software job after returning to India?</h5>
+            <p class="card-text">
+              I am moving back from the US and want to apply for software engineer positions. 
+              Which cities and companies are best? Any preparation tips?
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="/questions/2" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2"
+                   width="40" height="40" alt="User">
+              <strong>Priya Verma</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 87 Views
+              </span>
+            </div>
+
+            <h5 class="card-title mt-2">Which Indian cities offer the highest IT salaries?</h5>
+            <p class="card-text">
+              I'm evaluating between Bengaluru, Hyderabad, and Pune. 
+              What is the salary range for mid-level developers?
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="/questions/3" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2"
+                   width="40" height="40" alt="User">
+              <strong>Ankit Gupta</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 65 Views
+              </span>
+            </div>
+
+            <h5 class="card-title mt-2">Are foreign degrees recognised for Indian job applications?</h5>
+            <p class="card-text">
+              I completed my degree in Canada. Do I need to get it evaluated 
+              for Indian employers or government jobs?
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="/questions/4" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2"
+                   width="40" height="40" alt="User">
+              <strong>Sneha Kapoor</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 47 Views
+              </span>
+            </div>
+
+            <h5 class="card-title mt-2">Is WFH still available in most Indian companies?</h5>
+            <p class="card-text">
+              Planning to relocate. Want to know if remote jobs or hybrid working 
+              models are still common in India.
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="col-md-6 col-lg-4 mb-4">
+        <a href="/questions/5" class="text-decoration-none text-dark">
+          <div class="card p-3 h-100 shadow-sm border-0">
+
+            <div class="d-flex align-items-center mb-2">
+              <img src="/images/default-avatar.png" class="rounded-circle me-2"
+                   width="40" height="40" alt="User">
+              <strong>Neeraj Patel</strong>
+              <span class="ms-auto text-muted">
+                <i class="fa-regular fa-eye"></i> 52 Views
+              </span>
+            </div>
+
+            <h5 class="card-title mt-2">How competitive is the job market in India right now?</h5>
+            <p class="card-text">
+              Is it easy for NRIs to get a job after returning? What skills 
+              should one focus on to stand out?
+            </p>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Pagination (Static Example) -->
+    <nav aria-label="Job Questions pagination">
+      <ul id="jobPaginationControls" class="pagination justify-content-center mt-4">
+        <li class="page-item disabled"><a class="page-link">Previous</a></li>
+        <li class="page-item active"><a class="page-link">1</a></li>
+        <li class="page-item"><a class="page-link">2</a></li>
+        <li class="page-item"><a class="page-link">Next</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" style="border-radius: 0 !important; margin-top: 0px; background-color:#1f5681; color:#fff; padding:40px 0;">
+  <div class="container footer-head" style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+
+    <!-- Social Media -->
+    <div class="social-media">
+      <h4>Subscribe</h4>
+      <div>
+        <a href="#" class="social-link instagram" target="_blank">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link facebook" target="_blank">
+          <i class="fa-brands fa-facebook"></i> Facebook
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link youtube" target="_blank">
+          <i class="fa-brands fa-youtube"></i> YouTube
+        </a>
+      </div>
+      <div>
+        <a href="#" class="social-link twitter" target="_blank">
+          <i class="fa-brands fa-twitter"></i> Twitter
+        </a>
+      </div>
+    </div>
+
+    <!-- Support Links -->
+    <div class="support">
+      <h4>Support</h4>
+      <a href="./helpcenter.html" style="display:block; color:#fff; text-decoration:none; margin-bottom:5px;">Help Center</a>
+      <a href="./termservice.html" style="display:block; color:#fff; text-decoration:none; margin-bottom:5px;">Terms of Service</a>
+      <a href="./privacypolicy.html" style="display:block; color:#fff; text-decoration:none;">Privacy Policy</a>
+    </div>
+
+    <!-- Visit Info -->
+    <div class="visit">
+      <h4>Visit Us</h4>
+      <p class="visit-text">
+        Back To India HQ<br>
+        New Delhi, India<br>
+        <span>Mon - Fri: 10am - 6pm</span>
+      </p>
+    </div>
+
+  </div>
+
+<div class="line" style="height:1px;"></div>
+
+  <footer class="text-center py-3 text-white">
+    <p>© 2025 Back To India. All rights reserved.</p>
+  </footer>
+</footer>
+
+<!-- Feedback Button (Bottom Right) -->
+<button id="feedbackBtn" class="feedback-btn" style="position:fixed; bottom:20px; right:20px; background:#607d8b; color:#fff; border:none; padding:12px 16px; border-radius:50px; cursor:pointer; font-size:16px; box-shadow:0 4px 12px rgba(0,0,0,0.3); z-index:999;">
+  <i class="fa-solid fa-comment"></i> Feedback
+</button>
+
+<!-- Feedback Modal -->
+<div id="feedbackModal" class="feedback-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000;">
+  <div class="feedback-modal-content" style="background:#fff; padding:30px; border-radius:14px; width:90%; max-width:500px; position:relative;">
+    <span class="close-feedback" style="position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer;">&times;</span>
+    <h4 style="margin-bottom:15px;">Submit Feedback</h4>
+    <form id="feedbackForm" style="display:flex; flex-direction:column; gap:10px;">
+      <input type="text" id="feedbackName" placeholder="Your Name" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+      <input type="email" id="feedbackEmail" placeholder="Your Email" required style="padding:10px; border-radius:6px; border:1px solid #ccc;">
+      <textarea id="feedbackMessage" rows="4" placeholder="Your Feedback..." required style="padding:10px; border-radius:6px; border:1px solid #ccc;"></textarea>
+      <div class="feedback-rating" id="feedbackRating" style="display:flex; gap:5px; font-size:20px; cursor:pointer;">
+        <span data-value="1">&#9733;</span>
+        <span data-value="2">&#9733;</span>
+        <span data-value="3">&#9733;</span>
+        <span data-value="4">&#9733;</span>
+        <span data-value="5">&#9733;</span>
+      </div>
+      <button type="submit" style="padding:10px; border:none; border-radius:6px; background:#607d8b; color:#fff; cursor:pointer;">Send Feedback</button>
+    </form>
+  </div>
+</div>
+<!-- Feedback Script -->
+<script>
+  const feedbackBtn = document.getElementById("feedbackBtn");
+  const feedbackModal = document.getElementById("feedbackModal");
+  const closeFeedback = document.querySelector(".close-feedback");
+
+  feedbackBtn.addEventListener("click", () => {
+    feedbackModal.style.display = "flex";
+  });
+
+  closeFeedback.addEventListener("click", () => {
+    feedbackModal.style.display = "none";
+  });
+
+  window.addEventListener("click", (e) => {
+    if (e.target === feedbackModal) {
+      feedbackModal.style.display = "none";
+    }
+  });
+
+  // Feedback rating stars
+  const stars = document.querySelectorAll("#feedbackRating span");
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      selectedRating = star.getAttribute("data-value");
+      stars.forEach(s => s.style.color = s.getAttribute("data-value") <= selectedRating ? "#facc15" : "#ccc");
+    });
+  });
+
+  // Feedback form submit
+  const feedbackForm = document.getElementById("feedbackForm");
+  feedbackForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert(`Thank you, ${document.getElementById("feedbackName").value}! Your feedback has been submitted.`);
+    feedbackForm.reset();
+    stars.forEach(s => s.style.color = "#ccc");
+    feedbackModal.style.display = "none";
+  });
+</script>
+</body>
+</html>
